@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>DanceAR</title>
+
+    <!-- Importa o A-Frame (motor 3D usado na aplicação) -->
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+
+    <!-- Importa o AR.js (responsável pelo rastreamento do marcador Hiro) -->
+    <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+
+    <style>
+      /* Remove margens e barras de rolagem para a câmera ocupar toda a tela */
+      body {
+        margin: 0;
+        overflow: hidden;
+      }
+
+      /* Botão principal da interface (ativa e desativa animações) */
+      #toggleBtn {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 12px 22px;
+        background: #111;
+        color: #fff;
+        border-radius: 10px;
+        font-size: 16px;
+        border: none;
+        z-index: 9999; /* garante que fique acima da cena AR */
+      }
+    </style>
+  </head>
+
+  <body>
+
+    <!-- Botão de interação -->
+    <button id="toggleBtn">Ativar dança</button>
+
+    <!-- Cena principal em A-Frame com AR.js habilitado -->
+    <a-scene
+      embedded
+      vr-mode-ui="enabled: false"  <!-- desativa modo VR -->
+      arjs="trackingMethod: best; sourceType: webcam; debugUIEnabled: false;"
+    >
+
+      <!-- Iluminação geral da cena -->
+      <a-entity light="type: ambient; intensity: 1"></a-entity>
+
+      <!-- Luz direcional (dá profundidade ao modelo) -->
+      <a-entity light="type: directional; intensity: 1" position="1 1 1"></a-entity>
+
+      <!-- Marcador Hiro: quando a câmera reconhece, o modelo aparece -->
+      <a-marker preset="hiro">
+
+        <!-- Modelo 3D carregado a partir do arquivo mesh_humanoid.glb -->
+        <a-entity
+          id="dancer"                       
+          gltf-model="url(mesh_humanoid.glb)"      
+          scale="0.15 0.15 0.15"               
+          position="0 -0.75 0"                 
+          rotation="0 180 0"                   
+        ></a-entity>
+
+      </a-marker>
+
+      <!-- Câmera usada pelo AR.js -->
+      <a-entity camera></a-entity>
+
+    </a-scene>
+
+    <script>
+      /* --------- LÓGICA DE INTERAÇÃO DA APLICAÇÃO --------- */
+
+      // Seleciona o modelo e o botão
+      const dancer = document.querySelector("#dancer");
+      const btn = document.querySelector("#toggleBtn");
+
+      // Estado atual da animação (ativo/desativado)
+      let dancing = false;
+
+      // Ação ao clicar no botão
+      btn.onclick = () => {
+
+        // alterna entre ligar/desligar animações
+        dancing = !dancing;
+
+        if (dancing) {
+          btn.innerText = "Parar dança";  // atualiza o texto do botão
+
+          /* --- Animação de rotação (giro completo contínuo) --- */
+          dancer.setAttribute("animation__rotate", {
+            property: "rotation",
+            from: "0 180 0",
+            to: "0 540 0",  // gira 360° além da rotação inicial
+            loop: true,
+            dur: 1500,
+            easing: "linear"
+          });
+
+          /* --- Animação de pulo (vai e volta verticalmente) --- */
+          dancer.setAttribute("animation__jump", {
+            property: "position",
+            from: "0 -0.75 0",
+            to:   "0 -0.45 0",   // sobe um pouco
+            dir: "alternate",
+            loop: true,
+            dur: 800,
+            easing: "easeInOutSine"
+          });
+
+        } else {
+          btn.innerText = "Ativar dança";
+
+          // Remove animações
+          dancer.removeAttribute("animation__rotate");
+          dancer.removeAttribute("animation__jump");
+
+          // Retorna o modelo à posição inicial
+          dancer.setAttribute("position", "0 -0.75 0");
+          dancer.setAttribute("rotation", "0 180 0");
+        }
+      };
+    </script>
+
+  </body>
+</html>
