@@ -1,61 +1,41 @@
-Projeto Final WebAR: DanceAR
+# 🎭 DanceAR — WebAR Interativa em Realidade Aumentada
 
-📌 Nome do Projeto
+O **DanceAR** é uma experiência WebAR focada em entretenimento, exibindo um personagem 3D animado sempre que o marcador Hiro é detectado. Um único botão permite ativar ou pausar a dança diretamente pelo navegador.
 
-DanceAR — Experiência Interativa em Realidade Aumentada
+## 🚀 Demonstração
+🔗 **Acesse aqui:** https://eclectic-sawine-cb70ae.netlify.app/
 
-📌 Descrição da Aplicação
+📸 **Marcador Hiro:**  
+https://raw.githubusercontent.com/AR-js-org/AR.js/master/data/images/hiro.png
 
-O DanceAR é uma aplicação WebAR voltada para o setor de Entretenimento.
-Ao apontar a câmera para o marcador Hiro, o usuário visualiza um personagem 3D que realiza movimentos animados.
-A interação principal é feita por um botão na tela que ativa e desativa a dança, permitindo uma experiência rápida, divertida e acessível diretamente no navegador.
+## 🕹️ Como Usar
+1. Acesse o link da aplicação.  
+2. Permita o uso da câmera.  
+3. Aponte a câmera para o marcador Hiro.  
+4. Toque em **“Ativar dança”** para iniciar a animação.  
+5. Toque novamente para pausar.
 
-📌 Como Usar
+## 🧩 Tecnologias Utilizadas
+- A-Frame 1.5.0  
+- AR.js (versão para A-Frame)  
+- JavaScript  
+- Netlify  
+- Modelo 3D (.glb) otimizado para WebAR  
 
-Acesse o projeto pelo link:
-🔗 https://eclectic-sawine-cb70ae.netlify.app/
+## 🗂️ Estrutura do Projeto
+├── index.html         # Código principal da aplicação WebAR
 
-Permita o uso da câmera do dispositivo.
+├── mesh_humanoid.glb  # Modelo 3D utilizado
 
-Aponte a câmera para o marcador Hiro:
-🔗 https://raw.githubusercontent.com/AR-js-org/AR.js/master/data/images/hiro.png
+└── LEIA-ME.txt        # Créditos e documentação adicional
 
-Clique no botão “Ativar dança” para iniciar a animação.
 
-Clique novamente para parar.
+## 🎨 Créditos do Modelo 3D
+**Modelo:** Humanoid Dummy  
+**Link:** https://skfb.ly/ozEuK  
+**Licença:** Creative Commons — CC BY 4.0  
 
-📌 Créditos do Modelo 3D
-
-Modelo utilizado: "Humanoid Dummy"
-
-Disponível em:
-🔗 https://skfb.ly/ozEuK
-
-Licença: Creative Commons – CC BY 4.0
-O modelo é propriedade do autor original, conforme página oficial do Sketchfab.
-
-📌 Tecnologias Utilizadas
-
-A-Frame 1.5.0 — motor 3D
-
-AR.js (versão para A-Frame) — rastreamento via marcador Hiro
-
-JavaScript para interatividade
-
-Netlify para publicação
-
-Modelo .glb otimizado para WebAR
-
-📌 Estrutura do Projeto
-/
-├── index.html        → Código principal da aplicação WebAR
-├── mesh_humanoid.glb → Modelo 3D utilizado
-└── LEIA-ME.txt       → Arquivo de créditos e documentação
-
-📌 Observações
-
-A aplicação foi otimizada para uso mobile.
-
-Navegadores recomendados: Chrome (Android) e Safari (iOS).
-
-Certifique-se de estar com boa iluminação para que o AR.js reconheça o marcador corretamente.
+## 📱 Observações
+- Aplicação otimizada para dispositivos móveis.  
+- Navegadores recomendados: Chrome (Android) e Safari (iOS).  
+- Boa iluminação ajuda no reconhecimento do marcador.
